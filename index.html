@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Alpine Linux Pro Terminal</title>
+    <style>
+        /* 기본 여백 제거 및 모바일 전체화면 설정 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: #000000; /* 완벽한 리얼 블랙 */
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden; /* 모바일에서 화면 밖으로 밀리는 현상 방지 */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 아주 고급스러운 상단 상태바 디자인 (원치 않으면 이 div를 지우셔도 됩니다) */
+        .top-bar {
+            background: linear-gradient(180deg, #151515 0%, #000000 100%);
+            color: #00ffcc; /* 사이버펑크 감성의 네온 민트 포인트 컬러 */
+            text-align: center;
+            padding: 14px 0;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #1a1a1a;
+            box-shadow: 0 4px 20px rgba(0, 255, 204, 0.08); /* 은은하게 퍼지는 네온 글로우 */
+            z-index: 10;
+        }
+
+        /* 깜빡이는 커서 효과 (디테일) */
+        .top-bar::after {
+            content: ' _';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* 터미널(검은 화면)이 남은 화면을 꽉 채우도록 설정 */
+        .terminal-container {
+            flex: 1; /* 화면 높이에 맞춰 자동으로 꽉 채움 */
+            width: 100%;
+            background-color: #000000; /* 로딩 전에도 완벽한 검은색 유지 */
+        }
+
+        /* JSLinux 화면 설정 (테두리 없애고 완벽 밀착) */
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        Alpine Linux Terminal
+    </div>
+
+    <div class="terminal-container">
+        <iframe src="https://bellard.org/jslinux/vm.html?url=alpine-x86_64.cfg&cpu=x86_64" allowfullscreen></iframe>
+    </div>
+
+</body>
+</html>
